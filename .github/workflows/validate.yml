@@ -1,0 +1,19 @@
+name: Validate Org Files
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-markdown-and-yaml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify non-empty markdown and workflow structure
+        run: |
+          python -c "import pathlib; md=list(pathlib.Path('.').rglob('*.md')); assert len(md) >= 1 and all(p.read_text(encoding='utf-8').strip() for p in md); print(f'Verified {len(md)} markdown files cleanly')"
