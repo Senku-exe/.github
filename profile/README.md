@@ -1,0 +1,14 @@
+# Senku.exe — Scientific & Agentic Software Lab
+
+Founded by **Subrat Sahu** ([`@subratsahu3`](https://github.com/subratsahu3) · [Portfolio](https://subratsahu3.github.io/) · [ORCID `0009-0003-4409-1389`](https://orcid.org/0009-0003-4409-1389))
+
+[![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.25093272-0284c7?style=for-the-badge&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25093272)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0003--4409--1389-A6CE39?style=for-the-badge&logo=orcid&logoColor=111111)](https://orcid.org/0009-0003-4409-1389)
+
+## Core Open-Source Pillars
+- **Scientific Instrumentation & Spectroscopy:** [`SpecLab-Spectrum-Analyzer`](https://pypi.org/project/speclab-spectrum-analyzer/) (PyPI `v0.2.0`) — AsLS fluorescence baseline removal, Savitzky-Golay smoothing, and derivative spectral comparison.
+- **Deterministic Simulation Workbenches:** [Frontier Science Preprint (2026)](https://subratsahu3.github.io/papers/) — Nine verified zero-backend TypeScript simulation engines benchmarked within 60 Hz frame budgets.
+- **Causal Epistemic Graphs & Agent Reliability:** [`ISOMORPH`](https://github.com/subratsahu3/isomorph), [`TraceForge AI`](https://subratsahu3.github.io/traceforge-ai/), [`AgentOps`](https://github.com/subratsahu3/agentops-platform), and [`PayPal Order Engine`](https://subratsahu3.github.io/paypal-order-engine/).
+
+## Community & Collaboration
+Open to reproducible engineering benchmarks, pull requests, and technical Q&A in our Discussions tab!
