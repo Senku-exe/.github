@@ -8,6 +8,7 @@ Founded by **Subrat Sahu** ([`@subratsahu3`](https://github.com/subratsahu3) · 
 ## Core Open-Source Pillars
 - **Scientific Instrumentation & Spectroscopy:** [`SpecLab-Spectrum-Analyzer`](https://pypi.org/project/speclab-spectrum-analyzer/) (PyPI `v0.2.0`) — AsLS fluorescence baseline removal, Savitzky-Golay smoothing, and derivative spectral comparison.
 - **Deterministic Simulation Workbenches:** [Frontier Science Preprint (2026)](https://subratsahu3.github.io/papers/) — Nine verified zero-backend TypeScript simulation engines benchmarked within 60 Hz frame budgets.
+- **Benchmark & Eval Regression Tracking:** [`eval-ledger`](https://github.com/Senku-exe/eval-ledger) — Zero-dependency Python CLI for SHA-256 hash-chained benchmark ledgers, metric delta checks, and CI PR summaries.
 - **Causal Epistemic Graphs & Agent Reliability:** [`ISOMORPH`](https://github.com/subratsahu3/isomorph), [`TraceForge AI`](https://subratsahu3.github.io/traceforge-ai/), [`AgentOps`](https://github.com/subratsahu3/agentops-platform), and [`PayPal Order Engine`](https://subratsahu3.github.io/paypal-order-engine/).
 
 ## Community & Collaboration
