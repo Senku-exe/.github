@@ -11,6 +11,7 @@ Founded by **Subrat Sahu** ([`@subratsahu3`](https://github.com/subratsahu3) · 
 - **Benchmark & Eval Regression Tracking:** [`eval-ledger`](https://github.com/Senku-exe/eval-ledger) (`v0.5.0`) — Zero-dependency Python CLI for SHA-256 hash-chained benchmark ledgers, metric delta checks, JUnit XML export, and CI PR summaries.
 - **Environment Hygiene & Secret Linting:** [`env-doctor`](https://github.com/Senku-exe/env-doctor) (`v0.3.0`) — Zero-dependency Python CLI for `.env` parity checking, key-only diffs, redacted template generation, and offline secret pattern linting.
 - **Scientific Dataset Drift Checking:** [`spec-diff`](https://github.com/Senku-exe/spec-diff) (`v0.2.0`) — Zero-dependency Python CLI for deterministic CSV/TSV numeric drift (`--atol`/`--rtol`, RMSE) and schema checks.
+- **Structured Log Observability:** [`log-prism`](https://github.com/Senku-exe/log-prism) (`v0.2.0`) — Zero-dependency Python CLI for JSONL/NDJSON log slicing, error-rate gating, and `p50`/`p95`/`p99` latency percentiles.
 - **Causal Epistemic Graphs & Agent Reliability:** [`ISOMORPH`](https://github.com/subratsahu3/isomorph), [`TraceForge AI`](https://subratsahu3.github.io/traceforge-ai/), [`AgentOps`](https://github.com/subratsahu3/agentops-platform), and [`PayPal Order Engine`](https://subratsahu3.github.io/paypal-order-engine/).
 
 ## Community & Collaboration
