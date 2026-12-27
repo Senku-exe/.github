@@ -1,27 +1,51 @@
 # Senku.exe — Scientific & Agentic Software Lab
 
-**Deterministic, zero-dependency developer tooling and reproducible open-science research.**
+**16 deterministic, zero-dependency developer tools and reproducible open-science research.**
 
 Founded by **Subrat Sahu** ([@subratsahu3](https://github.com/subratsahu3) · [Portfolio](https://subratsahu3.github.io/) · [ORCID](https://orcid.org/0009-0003-4409-1389))
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8?style=flat-square)](https://github.com/Senku-exe/.github/blob/main/LICENSE)
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.25093272-0284c7?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25093272)
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0003--4409--1389-A6CE39?style=flat-square&logo=orcid&logoColor=111111)](https://orcid.org/0009-0003-4409-1389)
 [![Org CI](https://github.com/Senku-exe/.github/actions/workflows/validate.yml/badge.svg)](https://github.com/Senku-exe/.github/actions/workflows/validate.yml)
 [![Zero Dependency](https://img.shields.io/badge/Dependencies-Zero-34d399?style=flat-square)](#engineering-charter)
+[![Tools](https://img.shields.io/badge/Open_Source_Tools-16-a78bfa?style=flat-square)](#tool-ecosystem)
 
 ---
 
-## Flagship Open-Source Tools
+## Tool Ecosystem
 
-Every CLI tool below ships as a **zero-dependency Python package** with a reusable **GitHub Action** (`action.yml`), deterministic machine-readable outputs, and automated CI verification.
+Every repository below ships as a **zero-dependency Python package** (`dependencies = []`) with deterministic machine-readable outputs, unit tests, and automated GitHub Actions CI.
 
-| Repository | Version | CI | Purpose |
-| :--- | :---: | :---: | :--- |
-| [**`eval-ledger`**](https://github.com/Senku-exe/eval-ledger) | [![Release](https://img.shields.io/github/v/release/Senku-exe/eval-ledger?style=flat-square&color=38bdf8)](https://github.com/Senku-exe/eval-ledger/releases) | [![CI](https://github.com/Senku-exe/eval-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/eval-ledger/actions/workflows/ci.yml) | SHA-256 hash-chained benchmark & agent eval regression ledger with metric deltas, JUnit XML export, and PR summaries. |
-| [**`env-doctor`**](https://github.com/Senku-exe/env-doctor) | [![Release](https://img.shields.io/github/v/release/Senku-exe/env-doctor?style=flat-square&color=38bdf8)](https://github.com/Senku-exe/env-doctor/releases) | [![CI](https://github.com/Senku-exe/env-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/env-doctor/actions/workflows/ci.yml) | `.env` parser, parity checker, key-only diffs, redacted template generator, and offline secret-pattern linter. |
-| [**`spec-diff`**](https://github.com/Senku-exe/spec-diff) | [![Release](https://img.shields.io/github/v/release/Senku-exe/spec-diff?style=flat-square&color=38bdf8)](https://github.com/Senku-exe/spec-diff/releases) | [![CI](https://github.com/Senku-exe/spec-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/spec-diff/actions/workflows/ci.yml) | Deterministic CSV/TSV scientific dataset diffing, schema verification, and numeric drift checks (`--atol`, `--rtol`, RMSE). |
-| [**`log-prism`**](https://github.com/Senku-exe/log-prism) | [![Release](https://img.shields.io/github/v/release/Senku-exe/log-prism?style=flat-square&color=38bdf8)](https://github.com/Senku-exe/log-prism/releases) | [![CI](https://github.com/Senku-exe/log-prism/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/log-prism/actions/workflows/ci.yml) | JSONL/NDJSON structured log slicer, error-rate gating, and `p50`/`p95`/`p99` latency percentile analyzer. |
+### Quantum & Scientific Computing
+| Repository | CI | What it does |
+| :--- | :---: | :--- |
+| [**`quantum-lint`**](https://github.com/Senku-exe/quantum-lint) (`v0.1.0`) | [![CI](https://github.com/Senku-exe/quantum-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/quantum-lint/actions/workflows/ci.yml) | OpenQASM 2.0 circuit linter, entanglement entropy (`S(q₀)`), and exact statevector equivalence checker. |
+| [**`tensor-forge`**](https://github.com/Senku-exe/tensor-forge) (`v0.1.0`) | [![CI](https://github.com/Senku-exe/tensor-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/tensor-forge/actions/workflows/ci.yml) | Symbolic 7D SI dimensional analysis `[M, L, T, I, Θ, N, J]`, homogeneity checker, and unit converter. |
+| [**`spec-diff`**](https://github.com/Senku-exe/spec-diff) (`v0.5.0`) | [![CI](https://github.com/Senku-exe/spec-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/spec-diff/actions/workflows/ci.yml) | Deterministic CSV/TSV scientific dataset diffing, schema verification, and numeric drift checks (`--atol`/`--rtol`, RMSE). |
+| [**`bayesian-watch`**](https://github.com/Senku-exe/bayesian-watch) (`v0.1.0`) | [![CI](https://github.com/Senku-exe/bayesian-watch/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/bayesian-watch/actions/workflows/ci.yml) | Online Welford stats, EWMA/CUSUM drift alarms, and exact Beta-Binomial conjugate Bayesian updater. |
+
+### AI Safety, Reliability & Auditability
+| Repository | CI | What it does |
+| :--- | :---: | :--- |
+| [**`prompt-firewall`**](https://github.com/Senku-exe/prompt-firewall) (`v0.1.0`) | [![CI](https://github.com/Senku-exe/prompt-firewall/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/prompt-firewall/actions/workflows/ci.yml) | Offline prompt-injection, Unicode smuggling, and Base64 jailbreak analyzer with SARIF output & sanitizer. |
+| [**`eval-ledger`**](https://github.com/Senku-exe/eval-ledger) (`v0.7.0`) | [![CI](https://github.com/Senku-exe/eval-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/eval-ledger/actions/workflows/ci.yml) | SHA-256 hash-chained benchmark & agent eval regression ledger with JUnit XML export and PR summaries. |
+| [**`mem-witness`**](https://github.com/Senku-exe/mem-witness) (`v0.1.0`) | [![CI](https://github.com/Senku-exe/mem-witness/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/mem-witness/actions/workflows/ci.yml) | Domain-separated SHA-256 Merkle tree, `O(log N)` inclusion proofs, and tamper-evident audit verifier. |
+| [**`secret-sentry`**](https://github.com/Senku-exe/secret-sentry) (`v0.1.0`) | [![CI](https://github.com/Senku-exe/secret-sentry/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/secret-sentry/actions/workflows/ci.yml) | Shannon-entropy & signature-based secret scanner with redaction and inline allowlists. |
+
+### CI, Observability & Developer Quality Gates
+| Repository | CI | What it does |
+| :--- | :---: | :--- |
+| [**`env-doctor`**](https://github.com/Senku-exe/env-doctor) (`v0.5.0`) | [![CI](https://github.com/Senku-exe/env-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/env-doctor/actions/workflows/ci.yml) | `.env` parser, parity checker, key-only diffs, redacted templates, and offline secret-pattern linter. |
+| [**`log-prism`**](https://github.com/Senku-exe/log-prism) (`v0.5.0`) | [![CI](https://github.com/Senku-exe/log-prism/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/log-prism/actions/workflows/ci.yml) | JSONL/NDJSON structured log slicer, error-rate gating, and `p50`/`p95`/`p99` latency percentiles. |
+| [**`chrono-guard`**](https://github.com/Senku-exe/chrono-guard) (`v0.1.0`) | [![CI](https://github.com/Senku-exe/chrono-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/chrono-guard/actions/workflows/ci.yml) | Flaky-test root-cause classifier with exact 95% Wilson score intervals and runtime z-score drift. |
+| [**`ast-xray`**](https://github.com/Senku-exe/ast-xray) (`v0.1.0`) | [![CI](https://github.com/Senku-exe/ast-xray/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/ast-xray/actions/workflows/ci.yml) | Pure-stdlib Python AST complexity, nesting depth, mutable default detector, and Tarjan import cycles. |
+
+### Algorithms, APIs & Systems Simulation
+| Repository | CI | What it does |
+| :--- | :---: | :--- |
+| [**`dag-smith`**](https://github.com/Senku-exe/dag-smith) (`v0.1.0`) | [![CI](https://github.com/Senku-exe/dag-smith/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/dag-smith/actions/workflows/ci.yml) | Task DAG planner with Kahn cycle detection, Critical Path Method (CPM), wave schedule & Mermaid export. |
+| [**`schema-oracle`**](https://github.com/Senku-exe/schema-oracle) (`v0.1.0`) | [![CI](https://github.com/Senku-exe/schema-oracle/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/schema-oracle/actions/workflows/ci.yml) | JSON Schema inferrer, breaking-change diff classifier, and boundary payload generator. |
+| [**`graph-pulse`**](https://github.com/Senku-exe/graph-pulse) (`v0.1.0`) | [![CI](https://github.com/Senku-exe/graph-pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/graph-pulse/actions/workflows/ci.yml) | Directed weighted graph engine: exact Dijkstra shortest path and converged PageRank power iteration. |
+| [**`rate-sim`**](https://github.com/Senku-exe/rate-sim) (`v0.1.0`) | [![CI](https://github.com/Senku-exe/rate-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/Senku-exe/rate-sim/actions/workflows/ci.yml) | Discrete-event rate-limiter simulator comparing Token Bucket, Leaky Bucket, and Sliding Window. |
 
 ---
 
@@ -37,23 +61,11 @@ Every CLI tool below ships as a **zero-dependency Python package** with a reusab
 ## Engineering Charter
 
 1. **Zero-Dependency Core** — Standard-library-first tooling keeps CI fast, reproducible, auditable, and free from transitive supply-chain bloat.
-2. **Deterministic Verification** — Every metric, diff, and lint result is repeatable across local development and CI runners.
-3. **CI-Native Distribution** — Every package works both as a standalone CLI and as a drop-in GitHub Action.
-4. **Transparent Research** — Open source code, pinned releases, clear changelogs, and reproducible benchmarks.
+2. **Deterministic Verification** — Every metric, diff, proof, and lint result is repeatable across local development and CI runners.
+3. **100% Community Health** — Shared org-wide governance, security policy, structured YAML issue forms, and Dependabot automation across all repos.
 
 ---
 
 ## Community, Governance & Security
 
-| Resource | Link |
-| :--- | :--- |
-| Contributing Guide | [CONTRIBUTING.md](https://github.com/Senku-exe/.github/blob/main/CONTRIBUTING.md) |
-| Code of Conduct | [CODE_OF_CONDUCT.md](https://github.com/Senku-exe/.github/blob/main/CODE_OF_CONDUCT.md) |
-| Security Policy | [SECURITY.md](https://github.com/Senku-exe/.github/blob/main/SECURITY.md) |
-| Support & Help | [SUPPORT.md](https://github.com/Senku-exe/.github/blob/main/SUPPORT.md) |
-| Governance | [GOVERNANCE.md](https://github.com/Senku-exe/.github/blob/main/GOVERNANCE.md) |
-| Discussions | [Org Discussions](https://github.com/Senku-exe/.github/discussions) |
-
----
-
-<p align="center"><sub>Built with rigor at <strong>Senku.exe</strong> · Licensed under the <a href="https://github.com/Senku-exe/.github/blob/main/LICENSE">MIT License</a></sub></p>
+[Contributing](https://github.com/Senku-exe/.github/blob/main/CONTRIBUTING.md) · [Code of Conduct](https://github.com/Senku-exe/.github/blob/main/CODE_OF_CONDUCT.md) · [Security Policy](https://github.com/Senku-exe/.github/blob/main/SECURITY.md) · [Support](https://github.com/Senku-exe/.github/blob/main/SUPPORT.md) · [Governance](https://github.com/Senku-exe/.github/blob/main/GOVERNANCE.md) · [Discussions](https://github.com/Senku-exe/.github/discussions)
