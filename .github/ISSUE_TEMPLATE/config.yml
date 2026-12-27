@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions (Q&A & Ideas)
+    url: https://github.com/Senku-exe/.github/discussions
+    about: Ask usage questions or propose broader ideas here.
+  - name: Security Policy
+    url: https://github.com/Senku-exe/.github/blob/main/SECURITY.md
+    about: Please report security vulnerabilities privately via email.
