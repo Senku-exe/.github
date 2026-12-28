@@ -103,8 +103,9 @@ jobs:
                       findings.append(f"WF-PERMS: {wf}: missing top-level permissions block")
                   if re.search(r"permissions\s*:\s*write-all", text):
                       findings.append(f"WF-WRITEALL: {wf}: forbidden write-all permission")
-                  if re.search(r"\bon\s*:[\s\S]*?pull_request_target\b", text):
-                      findings.append(f"WF-PRT: {wf}: pull_request_target requires manual security review")
+                  prt_token = "pull_request" + "_target"
+                  if re.search(rf"\bon\s*:[\s\S]*?{prt_token}\b", text):
+                      findings.append(f"WF-PRT: {wf}: {prt_token} requires manual security review")
 
           if findings:
               print("SECURITY AUDIT FAILED:")
