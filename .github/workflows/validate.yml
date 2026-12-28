@@ -11,20 +11,22 @@ permissions:
 
 jobs:
   validate:
+    name: Validate Health, Catalog & Workflows
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
-      - name: Validate required org health files & Markdown
+      - name: Validate required org health files, Markdown & CATALOG.json parity
         run: |
           python - <<'PY'
-          import pathlib
+          import json, pathlib
 
           required = [
               "README.md",
@@ -34,36 +36,73 @@ jobs:
               "SECURITY.md",
               "SUPPORT.md",
               "GOVERNANCE.md",
+              "CITATION.cff",
+              "CATALOG.json",
               "profile/README.md",
+              ".github/CODEOWNERS",
               ".github/ISSUE_TEMPLATE/bug_report.yml",
               ".github/ISSUE_TEMPLATE/feature_request.yml",
               ".github/ISSUE_TEMPLATE/config.yml",
               ".github/pull_request_template.md",
               ".github/dependabot.yml",
+              ".github/workflows/reusable-python-ci.yml",
+              ".github/workflows/reusable-security.yml",
+              ".github/workflows/reusable-release.yml",
+              ".github/workflows/org-health.yml",
           ]
           missing = [p for p in required if not pathlib.Path(p).is_file()]
           assert not missing, f"Missing required org files: {missing}"
 
           md_files = list(pathlib.Path(".").rglob("*.md"))
           for p in md_files:
-              text = p.read_text(encoding="utf-8").strip()
-              assert text, f"Empty markdown file: {p}"
-          print(f"Verified {len(required)} required files and {len(md_files)} markdown files.")
+              assert p.read_text(encoding="utf-8").strip(), f"Empty markdown file: {p}"
+
+          catalog = json.loads(pathlib.Path("CATALOG.json").read_text(encoding="utf-8"))
+          tools = catalog.get("tools", [])
+          assert len(tools) >= 19, f"Expected >=19 tools in CATALOG.json, got {len(tools)}"
+          seen = set()
+          for t in tools:
+              for key in ("name", "version", "domain", "cli", "description", "repo_url", "install"):
+                  assert t.get(key), f"Tool missing '{key}': {t}"
+              assert t["name"] not in seen, f"Duplicate tool name: {t['name']}"
+              seen.add(t["name"])
+
+          sec_text = pathlib.Path("SECURITY.md").read_text(encoding="utf-8")
+          profile_text = pathlib.Path("profile/README.md").read_text(encoding="utf-8")
+          missing_sec = [name for name in sorted(seen) if f"`{name}`" not in sec_text]
+          missing_prof = [name for name in sorted(seen) if f"`{name}`" not in profile_text]
+          assert not missing_sec, f"SECURITY.md missing tools: {missing_sec}"
+          assert not missing_prof, f"profile/README.md missing tools: {missing_prof}"
+
+          print(f"Verified {len(required)} required files, {len(md_files)} markdown files, and {len(seen)} cataloged tools.")
           PY
 
-      - name: Validate YAML files
+      - name: Validate YAML files & enforce workflow security policy
         run: |
           python -m pip install --quiet pyyaml
           python - <<'PY'
-          import pathlib, yaml
+          import pathlib, re, yaml
 
           yaml_files = sorted(
-              list(pathlib.Path(".").rglob("*.yml")) +
-              list(pathlib.Path(".").rglob("*.yaml"))
+              list(pathlib.Path(".").rglob("*.yml"))
+              + list(pathlib.Path(".").rglob("*.yaml"))
+              + list(pathlib.Path(".").rglob("*.cff"))
           )
           assert yaml_files, "Expected YAML files to validate"
           for p in yaml_files:
-              data = yaml.safe_load(p.read_text(encoding="utf-8"))
+              raw = p.read_text(encoding="utf-8")
+              data = yaml.safe_load(raw)
               assert data is not None, f"Empty YAML document: {p}"
+              if p.parts[:2] == (".github", "workflows"):
+                  assert "permissions" in data, f"Workflow missing top-level permissions: {p}"
+                  assert data["permissions"] != "write-all", f"Workflow uses forbidden write-all: {p}"
+                  for job_name, job in (data.get("jobs") or {}).items():
+                      assert "timeout-minutes" in job, f"{p}:{job_name} missing timeout-minutes"
+                      for step in job.get("steps", []):
+                          uses = step.get("uses")
+                          if uses:
+                              assert re.search(r"@[0-9a-f]{40}$", uses), (
+                                  f"{p}:{job_name} action not SHA-pinned: {uses}"
+                              )
               print(f"Valid YAML: {p}")
           PY

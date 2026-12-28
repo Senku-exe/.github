@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Senku.exe Tool Portal & Docs
+    url: https://senku-exe.github.io/
+    about: Search all 19 zero-dependency tools, copy install commands, and view security docs.
   - name: GitHub Discussions (Q&A & Ideas)
     url: https://github.com/Senku-exe/.github/discussions
     about: Ask usage questions or propose broader ideas here.
-  - name: Security Policy
+  - name: Security Policy & Private Reporting
     url: https://github.com/Senku-exe/.github/blob/main/SECURITY.md
-    about: Please report security vulnerabilities privately via email.
+    about: Please report security vulnerabilities privately via the Security tab or email.

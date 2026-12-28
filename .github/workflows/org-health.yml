@@ -1,0 +1,57 @@
+name: Org Health Audit
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog-health:
+    name: Verify Catalog & Tool Coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Build Org Health Summary
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          from collections import Counter
+
+          catalog = json.loads(pathlib.Path("CATALOG.json").read_text(encoding="utf-8"))
+          tools = catalog["tools"]
+          domains = Counter(t["domain"] for t in tools)
+          actions = sum(1 for t in tools if t.get("has_action"))
+
+          lines = [
+              "## Senku.exe Organization Health Summary",
+              "",
+              f"- **Total Cataloged Tools:** {len(tools)}",
+              f"- **GitHub Composite Actions:** {actions}",
+              f"- **License:** {catalog['license']}",
+              f"- **Portal:** {catalog['portal_url']}",
+              "",
+              "### Tools by Domain",
+              "",
+              "| Domain | Count |",
+              "| :--- | :---: |",
+          ]
+          for domain, count in sorted(domains.items()):
+              lines.append(f"| {domain} | {count} |")
+
+          report = "\n".join(lines) + "\n"
+          print(report)
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              pathlib.Path(summary_path).write_text(report, encoding="utf-8")
+          PY

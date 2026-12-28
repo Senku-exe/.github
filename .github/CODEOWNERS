@@ -1,0 +1,6 @@
+# Default owner for all organization template and governance files
+* @subratsahu3
+/.github/ @subratsahu3
+/SECURITY.md @subratsahu3
+/GOVERNANCE.md @subratsahu3
+/CATALOG.json @subratsahu3

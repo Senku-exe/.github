@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Senku.exe: Zero-Dependency Deterministic Developer Tooling & Open-Science Suite"
+message: "If you use Senku.exe tools or workflows in research or engineering benchmarks, please cite them using this metadata."
+type: software
+authors:
+  - given-names: Subrat
+    family-names: Sahu
+    email: subratsahu195@gmail.com
+    orcid: "https://orcid.org/0009-0003-4409-1389"
+repository-code: "https://github.com/Senku-exe/.github"
+url: "https://senku-exe.github.io/"
+license: MIT
+keywords:
+  - zero-dependency
+  - developer-tools
+  - security
+  - static-analysis
+  - scientific-computing
+  - reproducibility
+  - ci-cd
+  - sarif
+  - sbom
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25093272"
+    description: "Senku.exe / Subrat Sahu open-science archive"

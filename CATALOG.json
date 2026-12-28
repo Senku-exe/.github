@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "organization": "Senku-exe",
+  "display_name": "Senku.exe",
+  "tagline": "Zero-dependency deterministic developer tooling, CI security gates, and reproducible open-science research.",
+  "portal_url": "https://senku-exe.github.io/",
+  "github_url": "https://github.com/Senku-exe",
+  "founder": {
+    "name": "Subrat Sahu",
+    "github": "subratsahu3",
+    "orcid": "0009-0003-4409-1389",
+    "website": "https://subratsahu3.github.io/"
+  },
+  "license": "MIT",
+  "tools": [
+    {
+      "name": "senku-kit",
+      "version": "0.1.0",
+      "domain": "Platform & Security",
+      "cli": "senku-kit",
+      "has_action": true,
+      "description": "Unified Senku.exe suite launcher, environment doctor, repo security hygiene auditor, and deterministic CycloneDX SBOM generator.",
+      "highlights": ["Tool catalog & installer", "Repo hygiene audit", "CycloneDX 1.5 SBOM", "SARIF 2.1.0"],
+      "repo_url": "https://github.com/Senku-exe/senku-kit",
+      "install": "pip install git+https://github.com/Senku-exe/senku-kit.git"
+    },
+    {
+      "name": "lock-audit",
+      "version": "0.1.0",
+      "domain": "Platform & Security",
+      "cli": "lock-audit",
+      "has_action": true,
+      "description": "Offline supply-chain and lockfile security auditor for Python requirements, pyproject.toml, package.json, and lockfile diffs.",
+      "highlights": ["Unpinned & hash checks", "Typosquat distance scan", "Lockfile diffing", "SARIF 2.1.0"],
+      "repo_url": "https://github.com/Senku-exe/lock-audit",
+      "install": "pip install git+https://github.com/Senku-exe/lock-audit.git"
+    },
+    {
+      "name": "policy-gate",
+      "version": "0.1.0",
+      "domain": "Platform & Security",
+      "cli": "policy-gate",
+      "has_action": true,
+      "description": "Deterministic CI governance and GitHub Actions security policy gate with CODEOWNERS, SPDX, and least-privilege scoring.",
+      "highlights": ["Workflow permission lint", "Script-injection checks", "CODEOWNERS validator", "0-100 Scorecard"],
+      "repo_url": "https://github.com/Senku-exe/policy-gate",
+      "install": "pip install git+https://github.com/Senku-exe/policy-gate.git"
+    },
+    {
+      "name": "quantum-lint",
+      "version": "0.1.0",
+      "domain": "Quantum & Scientific",
+      "cli": "quantum-lint",
+      "has_action": false,
+      "description": "Zero-dependency OpenQASM 2.0 quantum circuit linter, depth/entanglement analyzer, and exact statevector equivalence checker.",
+      "highlights": ["OpenQASM 2.0 parser", "Entanglement entropy", "Exact statevector diff"],
+      "repo_url": "https://github.com/Senku-exe/quantum-lint",
+      "install": "pip install git+https://github.com/Senku-exe/quantum-lint.git"
+    },
+    {
+      "name": "tensor-forge",
+      "version": "0.1.0",
+      "domain": "Quantum & Scientific",
+      "cli": "tensor-forge",
+      "has_action": false,
+      "description": "Symbolic 7D SI dimensional analysis, physics equation homogeneity checker, and unit converter with zero dependencies.",
+      "highlights": ["7D SI basis algebra", "Homogeneity checking", "Exact unit conversion"],
+      "repo_url": "https://github.com/Senku-exe/tensor-forge",
+      "install": "pip install git+https://github.com/Senku-exe/tensor-forge.git"
+    },
+    {
+      "name": "spec-diff",
+      "version": "0.5.0",
+      "domain": "Quantum & Scientific",
+      "cli": "spec-diff",
+      "has_action": true,
+      "description": "Zero-dependency deterministic CSV/TSV scientific dataset diffing and numeric drift checker for CI.",
+      "highlights": ["atol/rtol & RMSE drift", "Key-aligned diffs", "Schema verification"],
+      "repo_url": "https://github.com/Senku-exe/spec-diff",
+      "install": "pip install git+https://github.com/Senku-exe/spec-diff.git"
+    },
+    {
+      "name": "bayesian-watch",
+      "version": "0.1.0",
+      "domain": "Quantum & Scientific",
+      "cli": "bayesian-watch",
+      "has_action": false,
+      "description": "Online Welford statistics, EWMA/CUSUM drift alarms, and exact conjugate Bayesian change-point stream analyzer.",
+      "highlights": ["Welford online stats", "EWMA/CUSUM alarms", "Beta-Binomial updater"],
+      "repo_url": "https://github.com/Senku-exe/bayesian-watch",
+      "install": "pip install git+https://github.com/Senku-exe/bayesian-watch.git"
+    },
+    {
+      "name": "prompt-firewall",
+      "version": "0.1.0",
+      "domain": "AI Safety & Audit",
+      "cli": "prompt-firewall",
+      "has_action": false,
+      "description": "Offline prompt-injection, Unicode smuggling, and jailbreak static analyzer with SARIF/JSON output for LLM pipelines and CI.",
+      "highlights": ["Unicode smuggling scan", "Base64 jailbreak detect", "SARIF 2.1.0 output"],
+      "repo_url": "https://github.com/Senku-exe/prompt-firewall",
+      "install": "pip install git+https://github.com/Senku-exe/prompt-firewall.git"
+    },
+    {
+      "name": "eval-ledger",
+      "version": "0.7.0",
+      "domain": "AI Safety & Audit",
+      "cli": "eval-ledger",
+      "has_action": true,
+      "description": "Zero-dependency deterministic benchmark & agent eval regression ledger for CI and reproducible research.",
+      "highlights": ["SHA-256 hash chain", "JUnit XML export", "PR delta summaries"],
+      "repo_url": "https://github.com/Senku-exe/eval-ledger",
+      "install": "pip install git+https://github.com/Senku-exe/eval-ledger.git"
+    },
+    {
+      "name": "mem-witness",
+      "version": "0.1.0",
+      "domain": "AI Safety & Audit",
+      "cli": "mem-witness",
+      "has_action": false,
+      "description": "Content-addressed SHA-256 Merkle tree, O(log N) inclusion proof generator, and tamper-evident audit bundle verifier.",
+      "highlights": ["Domain-separated SHA-256", "O(log N) proofs", "Tamper-evident bundles"],
+      "repo_url": "https://github.com/Senku-exe/mem-witness",
+      "install": "pip install git+https://github.com/Senku-exe/mem-witness.git"
+    },
+    {
+      "name": "secret-sentry",
+      "version": "0.1.0",
+      "domain": "AI Safety & Audit",
+      "cli": "secret-sentry",
+      "has_action": false,
+      "description": "Shannon-entropy and context-aware secret scanner for files and unified git diffs with redaction and CI gating.",
+      "highlights": ["Entropy + signatures", "Unified diff scanning", "Inline allowlists"],
+      "repo_url": "https://github.com/Senku-exe/secret-sentry",
+      "install": "pip install git+https://github.com/Senku-exe/secret-sentry.git"
+    },
+    {
+      "name": "env-doctor",
+      "version": "0.5.0",
+      "domain": "CI & Observability",
+      "cli": "env-doctor",
+      "has_action": true,
+      "description": "Zero-dependency .env parser, parity checker, and secret-pattern linter for local dev and CI.",
+      "highlights": ["Parity & key-only diff", "Redacted templates", "Secret-pattern linter"],
+      "repo_url": "https://github.com/Senku-exe/env-doctor",
+      "install": "pip install git+https://github.com/Senku-exe/env-doctor.git"
+    },
+    {
+      "name": "log-prism",
+      "version": "0.5.0",
+      "domain": "CI & Observability",
+      "cli": "log-prism",
+      "has_action": true,
+      "description": "Zero-dependency JSONL/NDJSON structured log slicer, error-rate analyzer, and latency percentile CLI.",
+      "highlights": ["p50/p95/p99 latency", "Error-rate gating", "Markdown summaries"],
+      "repo_url": "https://github.com/Senku-exe/log-prism",
+      "install": "pip install git+https://github.com/Senku-exe/log-prism.git"
+    },
+    {
+      "name": "chrono-guard",
+      "version": "0.1.0",
+      "domain": "CI & Observability",
+      "cli": "chrono-guard",
+      "has_action": false,
+      "description": "Deterministic flaky-test root-cause analyzer with Wilson score confidence intervals and runtime drift detection for CI.",
+      "highlights": ["95% Wilson intervals", "Runtime z-score drift", "Root-cause taxonomy"],
+      "repo_url": "https://github.com/Senku-exe/chrono-guard",
+      "install": "pip install git+https://github.com/Senku-exe/chrono-guard.git"
+    },
+    {
+      "name": "ast-xray",
+      "version": "0.1.0",
+      "domain": "CI & Observability",
+      "cli": "ast-xray",
+      "has_action": false,
+      "description": "Pure-stdlib Python AST analyzer for cyclomatic complexity, nesting depth, mutable defaults, and Tarjan import cycles.",
+      "highlights": ["Cyclomatic complexity", "Mutable default checks", "Tarjan import cycles"],
+      "repo_url": "https://github.com/Senku-exe/ast-xray",
+      "install": "pip install git+https://github.com/Senku-exe/ast-xray.git"
+    },
+    {
+      "name": "dag-smith",
+      "version": "0.1.0",
+      "domain": "Algorithms & Systems",
+      "cli": "dag-smith",
+      "has_action": false,
+      "description": "Deterministic task DAG planner with Kahn cycle detection, Critical Path Method (CPM), wave scheduling, and Mermaid export.",
+      "highlights": ["Kahn cycle detection", "Critical Path Method", "Mermaid export"],
+      "repo_url": "https://github.com/Senku-exe/dag-smith",
+      "install": "pip install git+https://github.com/Senku-exe/dag-smith.git"
+    },
+    {
+      "name": "schema-oracle",
+      "version": "0.1.0",
+      "domain": "Algorithms & Systems",
+      "cli": "schema-oracle",
+      "has_action": false,
+      "description": "JSON Schema inferrer, breaking-change diff classifier, and deterministic edge-case payload generator for API CI.",
+      "highlights": ["Schema inference", "Breaking-change diff", "Boundary payload gen"],
+      "repo_url": "https://github.com/Senku-exe/schema-oracle",
+      "install": "pip install git+https://github.com/Senku-exe/schema-oracle.git"
+    },
+    {
+      "name": "graph-pulse",
+      "version": "0.1.0",
+      "domain": "Algorithms & Systems",
+      "cli": "graph-pulse",
+      "has_action": false,
+      "description": "Zero-dependency directed graph engine with Dijkstra shortest paths, PageRank power iteration, and Tarjan SCC.",
+      "highlights": ["Exact Dijkstra paths", "PageRank convergence", "Tarjan SCC"],
+      "repo_url": "https://github.com/Senku-exe/graph-pulse",
+      "install": "pip install git+https://github.com/Senku-exe/graph-pulse.git"
+    },
+    {
+      "name": "rate-sim",
+      "version": "0.1.0",
+      "domain": "Algorithms & Systems",
+      "cli": "rate-sim",
+      "has_action": false,
+      "description": "Discrete-event rate-limiter simulator comparing Token Bucket, Leaky Bucket, and Sliding Window under bursty traffic.",
+      "highlights": ["Token/Leaky/Sliding", "Burst traffic profiles", "Deterministic replay"],
+      "repo_url": "https://github.com/Senku-exe/rate-sim",
+      "install": "pip install git+https://github.com/Senku-exe/rate-sim.git"
+    }
+  ]
+}

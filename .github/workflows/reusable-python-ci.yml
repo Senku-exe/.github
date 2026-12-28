@@ -1,0 +1,78 @@
+name: Reusable Python CI
+
+on:
+  workflow_call:
+    inputs:
+      python-versions:
+        description: "JSON array of Python versions to test"
+        required: false
+        type: string
+        default: '["3.10", "3.12", "3.13", "3.14"]'
+      smoke-command:
+        description: "Optional CLI smoke test command to run after installation"
+        required: false
+        type: string
+        default: ""
+      require-zero-deps:
+        description: "Fail if pyproject.toml declares runtime dependencies"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ${{ fromJSON(inputs.python-versions) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Enforce zero runtime dependencies
+        if: ${{ inputs.require-zero-deps }}
+        run: |
+          python - <<'PY'
+          import pathlib, sys
+          if sys.version_info >= (3, 11):
+              import tomllib
+              data = tomllib.loads(pathlib.Path("pyproject.toml").read_text(encoding="utf-8"))
+              deps = data.get("project", {}).get("dependencies", [])
+              assert not deps, f"Expected zero runtime dependencies, found: {deps}"
+              print("Verified zero runtime dependencies via tomllib.")
+          else:
+              text = pathlib.Path("pyproject.toml").read_text(encoding="utf-8")
+              assert "dependencies = [" not in text or "dependencies = []" in text, (
+                  "Expected zero runtime dependencies in pyproject.toml"
+              )
+              print("Verified zero runtime dependencies.")
+          PY
+
+      - name: Byte-compile source and tests
+        run: python -m compileall -q src tests
+
+      - name: Install package
+        run: python -m pip install --no-build-isolation --no-deps . || python -m pip install .
+
+      - name: Verify installed dependencies
+        run: python -m pip check
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run optional CLI smoke test
+        if: ${{ inputs.smoke-command != '' }}
+        env:
+          SMOKE_CMD: ${{ inputs.smoke-command }}
+        run: bash -euo pipefail -c "$SMOKE_CMD"
